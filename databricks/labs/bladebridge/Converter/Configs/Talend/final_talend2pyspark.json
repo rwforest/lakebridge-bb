@@ -1,0 +1,5 @@
+{
+	"code_generation_module" : "CodeGeneration::PySpark",
+	"script_extension" : "py",
+	"etl_converter_config_file" : "base_talend2pyspark.json"
+}

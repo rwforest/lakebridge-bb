@@ -65,6 +65,11 @@ class Transpiler:
         transpiled_dir = workdir / "transpiled"
         transpiled_dir.mkdir(parents=True, exist_ok=True)
         self._store_source(original_file, source_code)
+        if self._source_type == "TALEND":
+            import shutil
+            process_dir = originals_dir / "process"
+            process_dir.mkdir(parents=True, exist_ok=True)
+            shutil.copy(Path.cwd() / "databricks/labs/bladebridge/tests/talend_job.item", process_dir / "talend_job.item")
         error = self._run_binary(workdir, transpiled_dir, original_file)
         if error:
             diagnostic = Diagnostic(
@@ -169,7 +174,7 @@ class Transpiler:
         self, workdir: Path, transpiled_dir: Path, source: Path
     ) -> str | None:
         try:
-            config_names = [self._config_file.name]
+            config_names = [str(self._config_file)]
             if self._overrides_file:
                 config_names.append(str(self._overrides_file))
             args = [
@@ -179,11 +184,21 @@ class Transpiler:
                 ",".join(config_names),
                 "-n",
                 str(transpiled_dir.relative_to(workdir)),
-                "-i",
-                str(source.relative_to(workdir)),
             ]
+            if self._source_type == "TALEND":
+                args.extend(["-d", str(source.parent.absolute())])
+            else:
+                args.extend(["-i", str(source.relative_to(workdir))])
+
             if self._source_type == "SQL":
                 args.extend(["-s", self._source_tech])
+
+            config_data = JSONReader.load(self._config_file)
+            module = config_data.get("code_generation_module")
+            if module:
+                args.extend(["-M", module])
+            args.extend(["-v"])
+            print(f"args: {args}")
             hashed = compute_hash(args)
             args.extend(["-H", hashed])
             env = deepcopy(os.environ)

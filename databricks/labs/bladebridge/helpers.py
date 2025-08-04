@@ -30,6 +30,7 @@ def map_dialect_to_source_tech(dialect: str) -> str:
 class _JsonDecoder(json.JSONDecoder):
 
     def decode(self, s: str, _w=WHITESPACE.match) -> Any:
+        s = s.replace('"""', '"')
         s = "\n".join(self._strip_comments(line) for line in s.split("\n"))
         return super().decode(s, _w)
 

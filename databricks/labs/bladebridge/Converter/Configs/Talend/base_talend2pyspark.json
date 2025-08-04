@@ -1,0 +1,11 @@
+{
+	"target_sql" : "DATABRICKS",
+
+	"line_subst" : [
+		{"from" : "row1.ID", "to" : "col('ID')"}
+	],
+
+	"function_subst" : [
+		{"from" : "TalendDate.getCurrentDate", "to" : "current_date"}
+	]
+}

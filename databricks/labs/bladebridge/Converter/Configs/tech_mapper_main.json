@@ -21,6 +21,12 @@
       "PYSPARK" : "final_datastage2pyspark.json"
     }
   },
+  "TALEND" : {
+    "source-type": "TALEND",
+    "targets" : {
+      "PYSPARK" : "final_talend2pyspark.json"
+    }
+  },
   "SYNAPSE" : {
     "source-type": "SQL",
     "targets": {

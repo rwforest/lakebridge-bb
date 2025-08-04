@@ -10,6 +10,7 @@ remorph:
     - oracle
     - synapse
     - teradata
+    - talend
   command_line: ["python3", "-m", "databricks.labs.bladebridge.server"]
 options:
   all:
@@ -22,6 +23,11 @@ options:
       method: CHOICE
       prompt: "Specify which technology should be generated"
       choices: [ SPARKSQL, PYSPARK ]
+  talend:
+    - flag: "target-tech"
+      method: CHOICE
+      prompt: "Specify which technology should be generated"
+      choices: [ PYSPARK ]
   "informatica (desktop edition)":
     - flag: "target-tech"
       method: CHOICE
